@@ -13,7 +13,7 @@ void yyerror(const char *s);
     char *string;
 }
 
-%token CREATE FILE_KW DELETE RECOVER EMPTY TRASH CLEAR TEMPLATE INSTALL CFT ARGS_FLAG
+%token CREATE FILE_KW DELETE RECOVER EMPTY TRASH CLEAR TEMPLATE INSTALL CFT ARGS_FLAG BODY_FLAG
 %token <string> IDENTIFIER PATH STRING
 %token NEWLINE
 
@@ -73,10 +73,13 @@ install_template_cmd:
 ;
 
 create_file_from_template_cmd:
-      CFT IDENTIFIER IDENTIFIER IDENTIFIER { generate_file_from_template($2, $3, $4, NULL); }
-    | CFT IDENTIFIER IDENTIFIER IDENTIFIER ARGS_FLAG STRING { generate_file_from_template($2, $3, $4, $6); }        // quotes args
-    | CFT IDENTIFIER IDENTIFIER IDENTIFIER ARGS_FLAG IDENTIFIER { generate_file_from_template($2, $3, $4, $6); }    // unquotes, single word args
-    | CFT { printf("Usage: cft <template_name> <file_name> <function_name> <opt-params>\n"); }
+      CFT IDENTIFIER IDENTIFIER IDENTIFIER { generate_file_from_template($2, $3, $4, NULL, NULL); }
+    | CFT IDENTIFIER IDENTIFIER IDENTIFIER ARGS_FLAG STRING { generate_file_from_template($2, $3, $4, $6, NULL); }
+    | CFT IDENTIFIER IDENTIFIER IDENTIFIER ARGS_FLAG IDENTIFIER { generate_file_from_template($2, $3, $4, $6, NULL); }
+    | CFT IDENTIFIER IDENTIFIER IDENTIFIER BODY_FLAG STRING { generate_file_from_template($2, $3, $4, NULL, $6); }
+    | CFT IDENTIFIER IDENTIFIER IDENTIFIER ARGS_FLAG STRING BODY_FLAG STRING { generate_file_from_template($2, $3, $4, $6, $8); }
+    | CFT { 
+        printf("Usage: cft <template_name> <file_name> <function_name> <opt-params>\n"); }
 ;
 
 %%

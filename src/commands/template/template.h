@@ -13,7 +13,8 @@ void generate_file_from_template(
     const char *templateName,
     const char *newFileName,
     const char *functionName,
-    const char *args
+    const char *args,
+    const char *bodyArgs
 );
 
 #endif /* TEMPLATES_H */

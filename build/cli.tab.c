@@ -120,21 +120,22 @@ enum yysymbol_kind_t
   YYSYMBOL_INSTALL = 11,                   /* INSTALL  */
   YYSYMBOL_CFT = 12,                       /* CFT  */
   YYSYMBOL_ARGS_FLAG = 13,                 /* ARGS_FLAG  */
-  YYSYMBOL_IDENTIFIER = 14,                /* IDENTIFIER  */
-  YYSYMBOL_PATH = 15,                      /* PATH  */
-  YYSYMBOL_STRING = 16,                    /* STRING  */
-  YYSYMBOL_NEWLINE = 17,                   /* NEWLINE  */
-  YYSYMBOL_YYACCEPT = 18,                  /* $accept  */
-  YYSYMBOL_commands = 19,                  /* commands  */
-  YYSYMBOL_command = 20,                   /* command  */
-  YYSYMBOL_type = 21,                      /* type  */
-  YYSYMBOL_create_file_cmd = 22,           /* create_file_cmd  */
-  YYSYMBOL_delete_file_cmd = 23,           /* delete_file_cmd  */
-  YYSYMBOL_recover_file_cmd = 24,          /* recover_file_cmd  */
-  YYSYMBOL_empty_trash_cmd = 25,           /* empty_trash_cmd  */
-  YYSYMBOL_clear_cmd = 26,                 /* clear_cmd  */
-  YYSYMBOL_install_template_cmd = 27,      /* install_template_cmd  */
-  YYSYMBOL_create_file_from_template_cmd = 28 /* create_file_from_template_cmd  */
+  YYSYMBOL_BODY_FLAG = 14,                 /* BODY_FLAG  */
+  YYSYMBOL_IDENTIFIER = 15,                /* IDENTIFIER  */
+  YYSYMBOL_PATH = 16,                      /* PATH  */
+  YYSYMBOL_STRING = 17,                    /* STRING  */
+  YYSYMBOL_NEWLINE = 18,                   /* NEWLINE  */
+  YYSYMBOL_YYACCEPT = 19,                  /* $accept  */
+  YYSYMBOL_commands = 20,                  /* commands  */
+  YYSYMBOL_command = 21,                   /* command  */
+  YYSYMBOL_type = 22,                      /* type  */
+  YYSYMBOL_create_file_cmd = 23,           /* create_file_cmd  */
+  YYSYMBOL_delete_file_cmd = 24,           /* delete_file_cmd  */
+  YYSYMBOL_recover_file_cmd = 25,          /* recover_file_cmd  */
+  YYSYMBOL_empty_trash_cmd = 26,           /* empty_trash_cmd  */
+  YYSYMBOL_clear_cmd = 27,                 /* clear_cmd  */
+  YYSYMBOL_install_template_cmd = 28,      /* install_template_cmd  */
+  YYSYMBOL_create_file_from_template_cmd = 29 /* create_file_from_template_cmd  */
 };
 typedef enum yysymbol_kind_t yysymbol_kind_t;
 
@@ -462,19 +463,19 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  2
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   24
+#define YYLAST   29
 
 /* YYNTOKENS -- Number of terminals.  */
-#define YYNTOKENS  18
+#define YYNTOKENS  19
 /* YYNNTS -- Number of nonterminals.  */
 #define YYNNTS  11
 /* YYNRULES -- Number of rules.  */
-#define YYNRULES  24
+#define YYNRULES  26
 /* YYNSTATES -- Number of states.  */
-#define YYNSTATES  35
+#define YYNSTATES  39
 
 /* YYMAXUTOK -- Last valid token kind.  */
-#define YYMAXUTOK   272
+#define YYMAXUTOK   273
 
 
 /* YYTRANSLATE(TOKEN-NUM) -- Symbol number corresponding to TOKEN-NUM
@@ -515,7 +516,7 @@ static const yytype_int8 yytranslate[] =
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     1,     2,     3,     4,
        5,     6,     7,     8,     9,    10,    11,    12,    13,    14,
-      15,    16,    17
+      15,    16,    17,    18
 };
 
 #if YYDEBUG
@@ -524,7 +525,7 @@ static const yytype_int8 yyrline[] =
 {
        0,    24,    24,    26,    27,    31,    32,    33,    34,    35,
       36,    37,    41,    45,    49,    53,    57,    61,    65,    66,
-      69,    76,    77,    78,    79
+      69,    76,    77,    78,    79,    80,    81
 };
 #endif
 
@@ -542,9 +543,9 @@ static const char *const yytname[] =
 {
   "\"end of file\"", "error", "\"invalid token\"", "CREATE", "FILE_KW",
   "DELETE", "RECOVER", "EMPTY", "TRASH", "CLEAR", "TEMPLATE", "INSTALL",
-  "CFT", "ARGS_FLAG", "IDENTIFIER", "PATH", "STRING", "NEWLINE", "$accept",
-  "commands", "command", "type", "create_file_cmd", "delete_file_cmd",
-  "recover_file_cmd", "empty_trash_cmd", "clear_cmd",
+  "CFT", "ARGS_FLAG", "BODY_FLAG", "IDENTIFIER", "PATH", "STRING",
+  "NEWLINE", "$accept", "commands", "command", "type", "create_file_cmd",
+  "delete_file_cmd", "recover_file_cmd", "empty_trash_cmd", "clear_cmd",
   "install_template_cmd", "create_file_from_template_cmd", YY_NULLPTR
 };
 
@@ -555,7 +556,7 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
-#define YYPACT_NINF (-13)
+#define YYPACT_NINF (-14)
 
 #define yypact_value_is_default(Yyn) \
   ((Yyn) == YYPACT_NINF)
@@ -569,10 +570,10 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int8 yypact[] =
 {
-     -13,     0,   -13,    -3,    -1,     1,     6,   -13,     7,     2,
-       3,   -13,   -13,   -13,   -13,   -13,   -13,   -13,     4,   -13,
-     -13,   -13,   -12,     5,   -13,     8,   -13,   -13,     9,   -13,
-     -13,    11,    -6,   -13,   -13
+     -14,     0,   -14,    -3,    -2,     2,     8,   -14,     9,     3,
+       4,   -14,   -14,   -14,   -14,   -14,   -14,   -14,     5,   -14,
+     -14,   -14,   -13,     6,   -14,    10,   -14,   -14,    11,   -14,
+     -14,     1,    -7,     7,   -14,    13,   -14,    12,   -14
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -580,17 +581,17 @@ static const yytype_int8 yypact[] =
    means the default is an error.  */
 static const yytype_int8 yydefact[] =
 {
-       2,     0,     1,     0,     0,     0,     0,    17,     0,    24,
+       2,     0,     1,     0,     0,     0,     0,    17,     0,    26,
        4,     5,     6,     7,     8,     9,    10,    11,     0,    14,
       15,    16,    20,     0,     3,     0,    19,    18,     0,    12,
-      13,    21,     0,    23,    22
+      13,    21,     0,     0,    23,    22,    24,     0,    25
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int8 yypgoto[] =
 {
-     -13,   -13,   -13,   -13,   -13,   -13,   -13,   -13,   -13,   -13,
-     -13
+     -14,   -14,   -14,   -14,   -14,   -14,   -14,   -14,   -14,   -14,
+     -14
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
@@ -605,34 +606,34 @@ static const yytype_int8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_int8 yytable[] =
 {
-       2,    18,    26,     3,    27,     4,     5,     6,    33,     7,
-      34,     8,     9,    19,    21,    20,    23,    22,    25,    28,
-      24,     0,    29,    31,    32
+       2,    18,    26,     3,    27,     4,     5,     6,    34,     7,
+      35,     8,     9,    19,    32,    33,    21,    20,    23,    22,
+      25,    28,    24,     0,    36,    29,    31,    37,     0,    38
 };
 
 static const yytype_int8 yycheck[] =
 {
-       0,     4,    14,     3,    16,     5,     6,     7,    14,     9,
-      16,    11,    12,    14,     8,    14,    14,    10,    14,    14,
-      17,    -1,    14,    14,    13
+       0,     4,    15,     3,    17,     5,     6,     7,    15,     9,
+      17,    11,    12,    15,    13,    14,     8,    15,    15,    10,
+      15,    15,    18,    -1,    17,    15,    15,    14,    -1,    17
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
    state STATE-NUM.  */
 static const yytype_int8 yystos[] =
 {
-       0,    19,     0,     3,     5,     6,     7,     9,    11,    12,
-      20,    22,    23,    24,    25,    26,    27,    28,     4,    14,
-      14,     8,    10,    14,    17,    14,    14,    16,    14,    14,
-      21,    14,    13,    14,    16
+       0,    20,     0,     3,     5,     6,     7,     9,    11,    12,
+      21,    23,    24,    25,    26,    27,    28,    29,     4,    15,
+      15,     8,    10,    15,    18,    15,    15,    17,    15,    15,
+      22,    15,    13,    14,    15,    17,    17,    14,    17
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr1[] =
 {
-       0,    18,    19,    19,    19,    20,    20,    20,    20,    20,
-      20,    20,    21,    22,    23,    24,    25,    26,    27,    27,
-      27,    28,    28,    28,    28
+       0,    19,    20,    20,    20,    21,    21,    21,    21,    21,
+      21,    21,    22,    23,    24,    25,    26,    27,    28,    28,
+      28,    29,    29,    29,    29,    29,    29
 };
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
@@ -640,7 +641,7 @@ static const yytype_int8 yyr2[] =
 {
        0,     2,     0,     3,     2,     1,     1,     1,     1,     1,
        1,     1,     1,     4,     2,     2,     2,     1,     3,     3,
-       2,     4,     6,     6,     1
+       2,     4,     6,     6,     6,     8,     1
 };
 
 
@@ -1106,55 +1107,55 @@ yyreduce:
   case 3: /* commands: commands command NEWLINE  */
 #line 26 "src/cli.y"
                                { fflush(stdout); }
-#line 1110 "build/cli.tab.c"
+#line 1111 "build/cli.tab.c"
     break;
 
   case 4: /* commands: commands command  */
 #line 27 "src/cli.y"
                        { fflush(stdout); }
-#line 1116 "build/cli.tab.c"
+#line 1117 "build/cli.tab.c"
     break;
 
   case 12: /* type: IDENTIFIER  */
 #line 41 "src/cli.y"
                { (yyval.string) = (yyvsp[0].string); }
-#line 1122 "build/cli.tab.c"
+#line 1123 "build/cli.tab.c"
     break;
 
   case 13: /* create_file_cmd: CREATE FILE_KW IDENTIFIER type  */
 #line 45 "src/cli.y"
                                    { create_file((yyvsp[-1].string), (yyvsp[0].string), false); }
-#line 1128 "build/cli.tab.c"
+#line 1129 "build/cli.tab.c"
     break;
 
   case 14: /* delete_file_cmd: DELETE IDENTIFIER  */
 #line 49 "src/cli.y"
                       { delete_file((yyvsp[0].string)); }
-#line 1134 "build/cli.tab.c"
+#line 1135 "build/cli.tab.c"
     break;
 
   case 15: /* recover_file_cmd: RECOVER IDENTIFIER  */
 #line 53 "src/cli.y"
                        { recover_file((yyvsp[0].string)); }
-#line 1140 "build/cli.tab.c"
+#line 1141 "build/cli.tab.c"
     break;
 
   case 16: /* empty_trash_cmd: EMPTY TRASH  */
 #line 57 "src/cli.y"
                 { empty_trash(); }
-#line 1146 "build/cli.tab.c"
+#line 1147 "build/cli.tab.c"
     break;
 
   case 17: /* clear_cmd: CLEAR  */
 #line 61 "src/cli.y"
           { clear(); }
-#line 1152 "build/cli.tab.c"
+#line 1153 "build/cli.tab.c"
     break;
 
   case 18: /* install_template_cmd: INSTALL TEMPLATE STRING  */
 #line 65 "src/cli.y"
                             { install_template((yyvsp[0].string)); }
-#line 1158 "build/cli.tab.c"
+#line 1159 "build/cli.tab.c"
     break;
 
   case 19: /* install_template_cmd: INSTALL TEMPLATE IDENTIFIER  */
@@ -1162,7 +1163,7 @@ yyreduce:
                                 {
         printf("Error: Template file path needs to be in double quotes: \"%s\"\n", (yyvsp[0].string)); 
     }
-#line 1166 "build/cli.tab.c"
+#line 1167 "build/cli.tab.c"
     break;
 
   case 20: /* install_template_cmd: INSTALL TEMPLATE  */
@@ -1171,35 +1172,48 @@ yyreduce:
         printf("Usage: install template \"<template_path>\"\n");
   
   }
-#line 1175 "build/cli.tab.c"
+#line 1176 "build/cli.tab.c"
     break;
 
   case 21: /* create_file_from_template_cmd: CFT IDENTIFIER IDENTIFIER IDENTIFIER  */
 #line 76 "src/cli.y"
-                                           { generate_file_from_template((yyvsp[-2].string), (yyvsp[-1].string), (yyvsp[0].string), NULL); }
-#line 1181 "build/cli.tab.c"
+                                           { generate_file_from_template((yyvsp[-2].string), (yyvsp[-1].string), (yyvsp[0].string), NULL, NULL); }
+#line 1182 "build/cli.tab.c"
     break;
 
   case 22: /* create_file_from_template_cmd: CFT IDENTIFIER IDENTIFIER IDENTIFIER ARGS_FLAG STRING  */
 #line 77 "src/cli.y"
-                                                            { generate_file_from_template((yyvsp[-4].string), (yyvsp[-3].string), (yyvsp[-2].string), (yyvsp[0].string)); }
-#line 1187 "build/cli.tab.c"
+                                                            { generate_file_from_template((yyvsp[-4].string), (yyvsp[-3].string), (yyvsp[-2].string), (yyvsp[0].string), NULL); }
+#line 1188 "build/cli.tab.c"
     break;
 
   case 23: /* create_file_from_template_cmd: CFT IDENTIFIER IDENTIFIER IDENTIFIER ARGS_FLAG IDENTIFIER  */
 #line 78 "src/cli.y"
-                                                                { generate_file_from_template((yyvsp[-4].string), (yyvsp[-3].string), (yyvsp[-2].string), (yyvsp[0].string)); }
-#line 1193 "build/cli.tab.c"
+                                                                { generate_file_from_template((yyvsp[-4].string), (yyvsp[-3].string), (yyvsp[-2].string), (yyvsp[0].string), NULL); }
+#line 1194 "build/cli.tab.c"
     break;
 
-  case 24: /* create_file_from_template_cmd: CFT  */
+  case 24: /* create_file_from_template_cmd: CFT IDENTIFIER IDENTIFIER IDENTIFIER BODY_FLAG STRING  */
 #line 79 "src/cli.y"
-          { printf("Usage: cft <template_name> <file_name> <function_name> <opt-params>\n"); }
-#line 1199 "build/cli.tab.c"
+                                                            { generate_file_from_template((yyvsp[-4].string), (yyvsp[-3].string), (yyvsp[-2].string), NULL, (yyvsp[0].string)); }
+#line 1200 "build/cli.tab.c"
+    break;
+
+  case 25: /* create_file_from_template_cmd: CFT IDENTIFIER IDENTIFIER IDENTIFIER ARGS_FLAG STRING BODY_FLAG STRING  */
+#line 80 "src/cli.y"
+                                                                             { generate_file_from_template((yyvsp[-6].string), (yyvsp[-5].string), (yyvsp[-4].string), (yyvsp[-2].string), (yyvsp[0].string)); }
+#line 1206 "build/cli.tab.c"
+    break;
+
+  case 26: /* create_file_from_template_cmd: CFT  */
+#line 81 "src/cli.y"
+          { 
+        printf("Usage: cft <template_name> <file_name> <function_name> <opt-params>\n"); }
+#line 1213 "build/cli.tab.c"
     break;
 
 
-#line 1203 "build/cli.tab.c"
+#line 1217 "build/cli.tab.c"
 
       default: break;
     }
@@ -1392,7 +1406,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 82 "src/cli.y"
+#line 85 "src/cli.y"
 
 
 void yyerror(const char *s) {

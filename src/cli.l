@@ -25,6 +25,7 @@ void yyerror(const char *s);
 "install"       { return INSTALL; }
 "cft"           { return CFT; }
 "--args"        { return ARGS_FLAG; }
+"--body"        { return BODY_FLAG; }
 
 [a-zA-Z_][a-zA-Z0-9_.]*  { 
     yylval.string = strdup(yytext);

@@ -80,7 +80,8 @@ const char* get_placeholder(const char *name, const char *keys[], const char *va
 // Generate a new file from a template, replacing placeholders with user-provided values
 void generate_file_from_template(const char *templateName, const char *newFile,
                                  const char *userFunctionName,
-                                 const char *userArgs) {
+                                 const char *userArgs, 
+                                 const char *userBody) {
     char path[512]; 
     snprintf(path, sizeof(path), ".templates/%s", templateName);
 
@@ -103,7 +104,7 @@ void generate_file_from_template(const char *templateName, const char *newFile,
     const char *replacements[] = {
         userFunctionName ? userFunctionName : "",   // function name from Bison
         userArgs ? userArgs : "void",               // default to void if no args
-        "",                                         // default body
+        userBody ? userBody : "",                   // default body
         "return 0;"                                 // default final
     };
     int n = 4;

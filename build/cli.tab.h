@@ -65,10 +65,11 @@ extern int yydebug;
     INSTALL = 266,                 /* INSTALL  */
     CFT = 267,                     /* CFT  */
     ARGS_FLAG = 268,               /* ARGS_FLAG  */
-    IDENTIFIER = 269,              /* IDENTIFIER  */
-    PATH = 270,                    /* PATH  */
-    STRING = 271,                  /* STRING  */
-    NEWLINE = 272                  /* NEWLINE  */
+    BODY_FLAG = 269,               /* BODY_FLAG  */
+    IDENTIFIER = 270,              /* IDENTIFIER  */
+    PATH = 271,                    /* PATH  */
+    STRING = 272,                  /* STRING  */
+    NEWLINE = 273                  /* NEWLINE  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -81,7 +82,7 @@ union YYSTYPE
 
     char *string;
 
-#line 85 "build/cli.tab.h"
+#line 86 "build/cli.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;
